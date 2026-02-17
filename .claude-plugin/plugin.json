@@ -1,0 +1,7 @@
+{
+  "name": "emdy",
+  "description": "Open markdown files in the Emdy app directly from Claude Code",
+  "author": {
+    "name": "Gareth"
+  }
+}
