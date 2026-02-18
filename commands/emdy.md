@@ -1,19 +1,32 @@
 ---
-description: Open a markdown file in the Emdy app
+description: View a Claude response as markdown in Emdy
 argument-hint: [file-path]
 allowed-tools: [Bash]
 ---
 
-Open a markdown (.md) file in the Emdy app using `open -a "Emdy"`.
+View content in the Emdy app. The primary use case is taking a long Claude response and rendering it as markdown in Emdy.
 
 ## Steps
 
-1. If `$ARGUMENTS` is provided, treat it as the file path and open it directly.
-2. Otherwise, look through this conversation's history to identify the most recently **written or created** `.md` file (look for Write tool calls with a `.md` file_path).
-3. Run:
+1. If `$ARGUMENTS` is a file path, open it directly:
    ```
    open -a "Emdy" "<absolute_file_path>"
    ```
-4. Confirm to the user with a single brief line, e.g. "Opened `filename.md` in Emdy."
+   Confirm with e.g. "Opened `filename.md` in Emdy."
 
-If no `.md` file can be found in the session, ask the user which file to open.
+2. Otherwise, find the best content to show:
+   - If the user's message references a specific response or topic, use that.
+   - Otherwise, use the **most recent substantial assistant response** in the conversation.
+
+3. Convert the content to clean markdown if it isn't already:
+   - Prose → wrap in paragraphs, use `##` headings where appropriate
+   - Code → fenced code blocks with language tags
+   - Lists, tables, steps → standard markdown syntax
+   - Already markdown → use as-is
+
+4. Write the markdown to a temp file and open it:
+   ```
+   printf '%s' "<markdown content>" > /tmp/emdy-preview.md && open -a "Emdy" /tmp/emdy-preview.md
+   ```
+
+5. Confirm with a single brief line, e.g. "Opened in Emdy."

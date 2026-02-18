@@ -1,6 +1,6 @@
 # Emdy Plugin for Claude Code
 
-Open markdown files in [Emdy](https://emdy.app) directly from Claude Code.
+View Claude responses as markdown in [Emdy](https://emdy.app) directly from Claude Code.
 
 ## Usage
 
@@ -8,15 +8,15 @@ Open markdown files in [Emdy](https://emdy.app) directly from Claude Code.
 /emdy [file-path]
 ```
 
-- **With a path** — opens that file in Emdy. Relative paths are resolved from `$HOME`.
-- **Without a path** — opens the most recently written `.md` file from the current session.
+- **With a path** — opens that file in Emdy directly.
+- **Without a path** — takes the most recent substantial Claude response, converts it to clean markdown, writes it to a temp file, and opens it in Emdy. No clipboard or manual paste needed.
 
 ## Examples
 
 ```
-/emdy                          # opens the last .md file written this session
-/emdy README.md                # opens README.md relative to home
-/emdy Code/myproject/notes.md  # opens a specific file
+/emdy                          # renders the last Claude response in Emdy
+/emdy README.md                # opens a specific file
+/emdy Code/myproject/notes.md  # opens a file relative to home
 ```
 
 ## Requirements
@@ -27,5 +27,5 @@ Open markdown files in [Emdy](https://emdy.app) directly from Claude Code.
 ## Installation
 
 ```
-/plugin install emdy@claude-plugin-directory
+claude ext install emdy
 ```
