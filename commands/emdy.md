@@ -12,7 +12,19 @@ View content in the Emdy app. The primary use case is taking a long Claude respo
    ```
    open -a "Emdy" "<absolute_file_path>"
    ```
-   Confirm with e.g. "Opened `filename.md` in Emdy."
+   If that succeeds, confirm with e.g. "Opened `filename.md` in Emdy." and stop.
+
+   If it fails (exit code 1 — app not installed), fall back:
+   ```
+   pbcopy < "<absolute_file_path>" && open "emdy://open?fromClipboard=1"
+   ```
+   Confirm with "Opened in Emdy via deep link."
+
+   If the deep link also fails (no handler), fall back to the browser:
+   ```
+   open "https://emdyapp.netlify.app?fromClipboard=1"
+   ```
+   Confirm with "Opened Emdy in your browser."
 
 2. Otherwise, find the best content to show:
    - If the user's message references a specific response or topic, use that.
@@ -24,9 +36,20 @@ View content in the Emdy app. The primary use case is taking a long Claude respo
    - Lists, tables, steps → standard markdown syntax
    - Already markdown → use as-is
 
-4. Write the markdown to a temp file and open it:
+4. Write the markdown to a temp file and try opening it:
    ```
    printf '%s' "<markdown content>" > /tmp/emdy-preview.md && open -a "Emdy" /tmp/emdy-preview.md
    ```
+   If that succeeds, confirm with "Opened in Emdy." and stop.
 
-5. Confirm with a single brief line, e.g. "Opened in Emdy."
+   If it fails (app not installed), fall back:
+   ```
+   pbcopy < /tmp/emdy-preview.md && open "emdy://open?fromClipboard=1"
+   ```
+   Confirm with "Opened in Emdy via deep link."
+
+   If the deep link also fails, fall back to the browser:
+   ```
+   open "https://emdyapp.netlify.app?fromClipboard=1"
+   ```
+   Confirm with "Opened Emdy in your browser."
